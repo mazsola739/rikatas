@@ -310,3 +310,57 @@ rajzolStatisztika();
 rajzolKatak();
 rajzolDiagram("methods", "metodusok");
 rajzolDiagram("tech", "technikak");
+
+// Kapcsolat ablak. A Web3Forms (https://web3forms.com) kuldi el nekem e-mailben az uzenetet.
+// A kulcs nyilvanos: csak az en postafiokomba tud uzenetet kuldeni.
+// Ugyanez az urlap van a tobbi projekt oldalamon is.
+function kapcsolatAblak() {
+  const ablak = document.getElementById("kapcsolat");
+  const urlap = document.getElementById("kapcsolatUrlap");
+  const gomb = urlap.querySelector(".kapcsolat-kuld");
+  const allapot = urlap.querySelector(".kapcsolat-allapot");
+
+  function kiir(szoveg, kuldes) {
+    allapot.textContent = szoveg;
+    gomb.disabled = kuldes;
+    gomb.textContent = kuldes ? "Küldés…" : "Üzenet küldése";
+  }
+
+  document.getElementById("kapcsolatNyit").addEventListener("click", function () {
+    kiir("", false);
+    ablak.showModal();
+  });
+  document.getElementById("kapcsolatZar").addEventListener("click", function () {
+    ablak.close();
+  });
+  // a hatterre kattintas magara az ablakra esik, nem a tartalmara
+  ablak.addEventListener("click", function (e) {
+    if (e.target === ablak) ablak.close();
+  });
+
+  urlap.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const uzenet = Object.fromEntries(new FormData(urlap));
+    kiir("", true);
+    try {
+      const valasz = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...uzenet,
+          access_key: "8674bf2a-c248-426a-aed4-379fa983cb34",
+          subject: "Rikatas: üzenet tőle: " + uzenet.name,
+          from_name: "Rikatas kapcsolat űrlap"
+        })
+      });
+      const adat = await valasz.json();
+      if (!adat.success) throw new Error("Nem ment el");
+      urlap.reset();
+      kiir("Köszönöm! Az üzeneted úton van, hamarosan válaszolok.", false);
+    } catch {
+      kiir("Bocsi, az üzenetet nem sikerült elküldeni. Próbáld újra kicsit később.", false);
+    }
+  });
+}
+
+kapcsolatAblak();

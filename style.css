@@ -543,6 +543,126 @@ footer p {
   margin: 4px 0;
 }
 
+/* a lablec "Irj nekem" gombja ugy nez ki, mint a linkek mellette */
+.kapcsolat-nyit {
+  font: inherit;
+  color: #f05656;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.kapcsolat-nyit:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Kapcsolat ablak ---------- */
+
+.kapcsolat {
+  width: min(440px, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 22px;
+  border: 1px solid var(--keret);
+  border-radius: 8px;
+  background: var(--kartya);
+  color: var(--szoveg);
+  text-align: left;
+  font-size: 15px;
+}
+
+.kapcsolat::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.kapcsolat-teteje {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.kapcsolat h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.kapcsolat-teteje p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.kapcsolat-zar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  font: inherit;
+  color: var(--szoveg);
+  background: none;
+  border: 1px solid var(--keret);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.kapcsolat-zar:hover {
+  border-color: #f05656;
+  color: #f05656;
+}
+
+.kapcsolat form {
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.kapcsolat label {
+  display: grid;
+  gap: 4px;
+  font-weight: bold;
+}
+
+.kapcsolat input,
+.kapcsolat textarea {
+  font: 15px Lato, Arial, sans-serif;
+  color: var(--szoveg);
+  background: var(--hatter);
+  border: 1px solid var(--keret);
+  border-radius: 6px;
+  padding: 8px 12px;
+  resize: vertical;
+}
+
+.kapcsolat-kuld {
+  justify-self: center;
+  width: 160px;
+  margin-top: 4px;
+  padding: 9px 0;
+  font: bold 15px Lato, Arial, sans-serif;
+  color: #ffffff;
+  background: #f05656;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.kapcsolat-kuld:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.kapcsolat-allapot {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+}
+
+.kapcsolat-megjegyzes {
+  margin: 0;
+  font-size: 12px;
+}
+
 /* ---------- Kata csoportok ---------- */
 
 /* egy csoport alapbol csukva, egyetlen sor: a neve, a kesz szam es egy kis csik,

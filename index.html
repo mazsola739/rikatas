@@ -105,11 +105,31 @@
   <footer>
     <p>2021&ndash;2026 &middot; HTML, CSS, JavaScript</p>
     <p>A Codewars csatáiban a console.log volt a katanám.</p>
-    <p>
+    <!-- div, nem p: a kapcsolat ablakban cimsor es bekezdesek vannak -->
+    <div>
       <a href="https://mazsola739.github.io/mazsola739/" target="_blank">Portfólió</a> &middot;
       <a href="https://github.com/mazsola739/rikatas" target="_blank">GitHub</a> &middot;
-      <a href="mailto:mazsola39@gmail.com?subject=Rikatas" target="_blank">Contact me</a>
-    </p>
+      <button class="kapcsolat-nyit" id="kapcsolatNyit" type="button">Írj nekem</button>
+      <dialog class="kapcsolat" id="kapcsolat" aria-labelledby="kapcsolatCim">
+        <div class="kapcsolat-teteje">
+          <div>
+            <h2 id="kapcsolatCim">Írj nekem</h2>
+            <p class="halvany">Küldj egy üzenetet, és válaszolok.</p>
+          </div>
+          <button class="kapcsolat-zar" id="kapcsolatZar" type="button" aria-label="Bezárás">✕</button>
+        </div>
+        <form id="kapcsolatUrlap">
+          <label>Név <input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+          <label>Üzenet <textarea name="message" required maxlength="5000" rows="5"></textarea></label>
+          <!-- ember nem latja, a spam robot bepipalja -->
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <button class="kapcsolat-kuld" type="submit">Üzenet küldése</button>
+          <p class="kapcsolat-allapot" role="status"></p>
+          <p class="kapcsolat-megjegyzes halvany">Az üzenet a Web3Forms segítségével jut el hozzám. A neved és az e-mail címed csak arra használom, hogy válaszolni tudjak.</p>
+        </form>
+      </dialog>
+    </div>
   </footer>
 
   <script src="data.js"></script>
