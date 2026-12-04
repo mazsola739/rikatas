@@ -572,6 +572,7 @@ footer p {
   font-size: 15px;
 }
 
+/* az ablak nem gorget: alacsony kepernyon az uzenet doboz lesz kisebb (lasd lent) */
 .kapcsolat::backdrop {
   background: rgba(0, 0, 0, 0.5);
 }
@@ -612,7 +613,8 @@ footer p {
 }
 
 .kapcsolat form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 12px;
   font-size: 14px;
 }
@@ -634,8 +636,13 @@ footer p {
   resize: vertical;
 }
 
+/* a dobozon kivul minden mas kb. 460px magas: ami marad, azt kapja a doboz */
+.kapcsolat textarea {
+  height: clamp(2.5em, 100dvh - 460px, 130px);
+}
+
 .kapcsolat-kuld {
-  justify-self: center;
+  align-self: center;
   width: 160px;
   margin-top: 4px;
   padding: 9px 0;
