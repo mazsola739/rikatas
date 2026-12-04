@@ -119,14 +119,17 @@
           <button class="kapcsolat-zar" id="kapcsolatZar" type="button" aria-label="Bezárás">✕</button>
         </div>
         <form id="kapcsolatUrlap">
-          <label>Név <input name="name" required maxlength="100" autocomplete="name"></label>
+          <label>Név <input name="name" autofocus required maxlength="100" autocomplete="name"></label>
           <label>E-mail <input name="email" type="email" required maxlength="200" autocomplete="email"></label>
           <label>Üzenet <textarea name="message" required maxlength="5000" rows="5"></textarea></label>
           <!-- ember nem latja, a spam robot bepipalja -->
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-          <button class="kapcsolat-kuld" type="submit">Üzenet küldése</button>
-          <p class="kapcsolat-allapot" role="status"></p>
-          <p class="kapcsolat-megjegyzes halvany">Az üzenet a Web3Forms segítségével jut el hozzám. A neved és az e-mail címed csak arra használom, hogy válaszolni tudjak.</p>
+          <!-- egy sorban: balra az allapot, jobbra a gomb -->
+          <div class="kapcsolat-sor">
+            <p class="kapcsolat-allapot" role="status"></p>
+            <button class="kapcsolat-kuld" type="submit">Üzenet küldése</button>
+          </div>
+          <p class="kapcsolat-megjegyzes halvany">Az üzeneted a Web3Formson át érkezik hozzám. A nevedet és az e-mail-címedet csak a válaszhoz használom.</p>
         </form>
       </dialog>
     </div>

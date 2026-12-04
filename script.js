@@ -356,9 +356,9 @@ function kapcsolatAblak() {
       const adat = await valasz.json();
       if (!adat.success) throw new Error("Nem ment el");
       urlap.reset();
-      kiir("Köszönöm! Az üzeneted úton van, hamarosan válaszolok.", false);
+      kiir("Köszönöm! Úton van az üzeneted, hamarosan válaszolok.", false);
     } catch {
-      kiir("Bocsi, az üzenetet nem sikerült elküldeni. Próbáld újra kicsit később.", false);
+      kiir("Sajnos nem sikerült elküldeni az üzenetet. Kérlek, próbáld újra egy kicsit később.", false);
     }
   });
 }

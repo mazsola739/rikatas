@@ -559,17 +559,19 @@ footer p {
 
 /* ---------- Kapcsolat ablak ---------- */
 
+/* ugy nez ki, mint egy kata kartya: ugyanaz a hatter, keret es kerekites */
 .kapcsolat {
   width: min(440px, 100vw - 32px);
   max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
   margin: auto;
-  padding: 22px;
+  padding: 15px;
   border: 1px solid var(--keret);
-  border-radius: 8px;
+  border-radius: 6px;
   background: var(--kartya);
   color: var(--szoveg);
   text-align: left;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 /* az ablak nem gorget: alacsony kepernyon az uzenet doboz lesz kisebb (lasd lent) */
@@ -582,76 +584,92 @@ footer p {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
+/* akkora, mint a kata csoportok neve */
 .kapcsolat h2 {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .kapcsolat-teteje p {
-  margin: 4px 0 0;
-  font-size: 14px;
+  margin: 2px 0 0;
 }
 
+/* mint a tabok: nincs keret, halvany, rairanyitva vilagos */
 .kapcsolat-zar {
   flex: none;
-  width: 32px;
-  height: 32px;
-  font: inherit;
-  color: var(--szoveg);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--halvany);
   background: none;
-  border: 1px solid var(--keret);
+  border: none;
   border-radius: 6px;
+  padding: 6px 8px;
   cursor: pointer;
 }
 
 .kapcsolat-zar:hover {
-  border-color: #f05656;
-  color: #f05656;
+  background: var(--doboz);
+  color: var(--szoveg);
 }
 
 .kapcsolat form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  font-size: 14px;
+  gap: 10px;
 }
 
 .kapcsolat label {
   display: grid;
   gap: 4px;
-  font-weight: bold;
+  color: var(--halvany);
 }
 
+/* ugyanaz, mint a kereso mezo, csak a kartyan a sotetebb hatterrel */
 .kapcsolat input,
 .kapcsolat textarea {
-  font: 15px Lato, Arial, sans-serif;
+  margin: 0;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 16px;
   color: var(--szoveg);
   background: var(--hatter);
   border: 1px solid var(--keret);
-  border-radius: 6px;
-  padding: 8px 12px;
+  border-radius: 4px;
   resize: vertical;
 }
 
-/* a dobozon kivul minden mas kb. 460px magas: ami marad, azt kapja a doboz */
+/* a dobozon kivul minden mas kb. 440px magas: ami marad, azt kapja a doboz */
 .kapcsolat textarea {
-  height: clamp(2.5em, 100dvh - 460px, 130px);
+  height: clamp(2.5em, 100dvh - 440px, 130px);
+}
+
+/* mint a fejlec piros gombjai (Codewars "SIGN UP"), jobbra */
+.kapcsolat-sor {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
 }
 
 .kapcsolat-kuld {
-  align-self: center;
-  width: 160px;
-  margin-top: 4px;
-  padding: 9px 0;
-  font: bold 15px Lato, Arial, sans-serif;
-  color: #ffffff;
+  flex: none;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: white;
   background: #f05656;
-  border: 0;
-  border-radius: 6px;
+  border: none;
+  border-radius: 4px;
   cursor: pointer;
+}
+
+.kapcsolat-kuld:hover {
+  opacity: 0.85;
 }
 
 .kapcsolat-kuld:disabled {
@@ -660,14 +678,14 @@ footer p {
 }
 
 .kapcsolat-allapot {
-  min-height: 1.5em;
   margin: 0;
-  text-align: center;
+  text-align: right;
 }
 
 .kapcsolat-megjegyzes {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.65rem;
+  line-height: 1.4;
 }
 
 /* ---------- Kata csoportok ---------- */
