@@ -700,34 +700,53 @@ footer p {
   padding: 10px 15px;
 }
 
+/* a gyujtemeny sora: egy racs, ugyanott all minden kartyan a cimke, a kesz szam es a csik,
+   akarmilyen hosszu a nev vagy a szam */
 .csoport > summary {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 92px 9ch 120px auto auto;
   align-items: center;
   gap: 14px;
   padding: 0;
 }
 
 .csoport > summary h3 {
-  flex: 1;
   margin: 0;
   font-size: 18px;
 }
 
-/* a kis logo es a "codewars" szo egyben marad, nem torik kulon sorba */
-.csoport .cw-link {
-  white-space: nowrap;
+/* Kotelezo es Opcionalis: egyforma meretu pirula, az egyik teli, a masik csak keretes */
+.csoport .tipus {
+  box-sizing: border-box;
+  width: 92px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid #f05656;
+  line-height: 20px;
+  text-align: center;
+}
+
+.csoport .opcionalis {
+  border-color: var(--halvany);
 }
 
 .csoport > summary p {
   margin: 0;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .csoport > summary .csik {
-  width: 120px;
+  width: auto;
   height: 8px;
   margin: 0;
-  flex-shrink: 0;
+}
+
+.csoport .cw-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .csoport[open] > summary {
@@ -738,19 +757,31 @@ footer p {
   padding-left: 0;
 }
 
-/* telefonon ket sor: fent a nev, alatta a kesz szam es a csik */
+/* telefonon ket sor: fent a nev es a Codewars logo, alatta a cimke, a kesz szam es a csik */
 @media (max-width: 600px) {
   .csoport > summary {
-    flex-wrap: wrap;
-    gap: 6px 10px;
+    grid-template-columns: 92px 8ch minmax(0, 1fr) auto;
+    grid-template-areas:
+      "nev nev nev cw"
+      "tipus darab csik nyil";
+    gap: 8px 10px;
   }
 
-  .csoport > summary h3 {
-    flex-basis: calc(100% - 30px);
+  .csoport > summary h3 { grid-area: nev; font-size: 17px; }
+  .csoport .tipus { grid-area: tipus; }
+  .csoport > summary p { grid-area: darab; font-size: 14px; }
+  .csoport > summary .csik { grid-area: csik; }
+  .csoport .cw-link { grid-area: cw; }
+  .csoport > summary::after { grid-area: nyil; }
+
+  /* csak a logo, a szo nem fer ki */
+  .csoport .cw-link span {
+    display: none;
   }
 
-  .csoport > summary .csik {
-    flex: 1;
+  .csoport .kis-logo {
+    width: 22px;
+    margin: 0;
   }
 }
 

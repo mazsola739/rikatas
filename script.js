@@ -181,15 +181,13 @@ function rajzolKatak() {
       html += `
         <details class="kartya csoport" ${nyitva ? "open" : ""}>
           <summary>
-            <h3>
-              ${gy.name}
-              ${tipus}
-              <a class="cw-link" href="${gy.url}" target="_blank" title="Megnyitom a Codewarson">
-                <img src="codewars.svg" alt="" class="kis-logo">codewars
-              </a>
-            </h3>
-            <p class="halvany">${kesz} / ${gy.katas.length} kész</p>
+            <h3>${gy.name}</h3>
+            ${tipus}
+            <p class="halvany darab">${kesz} / ${gy.katas.length} kész</p>
             <div class="csik"><div style="width: ${szazalek}%"></div></div>
+            <a class="cw-link" href="${gy.url}" target="_blank" title="Megnyitom a Codewarson" aria-label="Megnyitom a Codewarson">
+              <img src="codewars.svg" alt="" class="kis-logo"><span>codewars</span>
+            </a>
           </summary>
           ${katak}
         </details>
