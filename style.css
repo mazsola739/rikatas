@@ -214,25 +214,18 @@ input, select {
   text-decoration: underline;
 }
 
-/* Kotelezo / Opcionalis cimke a gyujtemeny neve mellett */
+/* Kotelezo / Opcionalis a gyujtemeny neve mellett: csak egy halk felirat, nem pirula, hogy ne vigye el
+   a figyelmet a nevtol; a kotelezo egy kicsit pirosabb, az opcionalis szurke */
 .tipus {
   display: inline-block;
   font-size: 12px;
-  font-weight: bold;
-  padding: 1px 8px;
-  border-radius: 10px;
   margin-left: 6px;
   vertical-align: middle;
+  color: var(--halvany);
 }
 
 .kotelezo {
-  background: #f05656;
-  color: #ffffff;
-}
-
-.opcionalis {
-  border: 1px solid var(--halvany);
-  color: var(--halvany);
+  color: #d98282;
 }
 
 .kis-logo {
@@ -715,19 +708,12 @@ footer p {
   font-size: 18px;
 }
 
-/* Kotelezo es Opcionalis: egyforma meretu pirula, az egyik teli, a masik csak keretes */
+/* Kotelezo es Opcionalis: egyforma szeles oszlop, hogy a soraik egymas alatt maradjanak */
 .csoport .tipus {
   box-sizing: border-box;
   width: 92px;
   margin: 0;
-  padding: 0;
-  border: 1.5px solid #f05656;
   line-height: 20px;
-  text-align: center;
-}
-
-.csoport .opcionalis {
-  border-color: var(--halvany);
 }
 
 .csoport > summary p {
