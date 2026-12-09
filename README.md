@@ -88,6 +88,10 @@ var gyujtemenyek = [
 ];
 ```
 
+## Támogatás
+
+Ha hasznos volt a projekt, [itt támogathatsz](https://mazsola739.github.io/mazsola739/support/) 🦄 (GitHub Sponsors).
+
 ## Licenc
 
 A kód [MIT-licencű](LICENSE). A kata-leírások a Codewars és a szerzőik tulajdonában vannak.
